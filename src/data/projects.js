@@ -1,0 +1,47 @@
+export const projects = [
+  {
+    id: "maarg",
+    title: "MAARG",
+    subtitle: "Predictive Routing & Vehicle Tracking Platform",
+    period: "Aug 2026",
+    fileTag: "maarg.config.js",
+    highlights: [
+      "Full-stack platform with a Next.js frontend and Python ML backend; REST API endpoints for live vehicle location updates and route data across 50+ simulated routes.",
+      "ML risk prediction engine using IMD rainfall data for weather-aware risk modeling; server-side filtering suppresses routes with risk scores ≤50%.",
+      "Mappls proxy server decouples third-party map/routing APIs from the frontend, with a mock-data fallback so the UI keeps working during API outages.",
+    ],
+    technologies: [
+      "Next.js",
+      "Python",
+      "Machine Learning",
+      "REST APIs",
+      "Mappls",
+      "Git/GitHub",
+    ],
+    live: "https://maarg-gamma.vercel.app",
+    github: "https://github.com/rashikacodes/MAARG",
+  },
+  {
+    id: "pulstrix",
+    title: "PulstriX",
+    subtitle: "AI-Powered Emergency Incident Management Platform",
+    period: "Oct – Dec 2025",
+    fileTag: "pulstrix.service.py",
+    highlights: [
+      "Full-stack emergency management platform deployed on Vercel connecting citizens with first responders; real-time incident reporting, role-based dashboards and push notifications across 3 user roles.",
+      "ML verification pipelines for duplicate detection and severity classification using NLP and deep learning (PyTorch, Hugging Face) deployed as FastAPI microservices, reducing false reports.",
+      "JWT-authenticated REST APIs with MongoDB, and Leaflet.js for interactive geolocation and route optimization.",
+    ],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "MongoDB",
+      "PyTorch",
+      "JWT",
+      "Leaflet.js",
+    ],
+    live: "https://pulstrix.vercel.app",
+    github: "https://github.com/rashikacodes/PulstriX",
+  },
+];

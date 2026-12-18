@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ide-bg: #0a0b0f;
+  --ide-surface: #11131a;
+  --ide-elevated: #171a24;
+  --ide-border: rgba(255, 255, 255, 0.07);
+  --ide-violet: #8b5cf6;
+  --ide-cyan: #22d3ee;
+  --ide-green: #4ade80;
+  --ide-amber: #fbbf24;
+  --ide-text: #f8fafc;
+  --ide-muted: #cbd5e1;
+  --ide-subtle: #94a3b8;
+}
+
+html {
+  background-color: var(--ide-bg);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ide-bg);
+  color: var(--ide-text);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ide-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ide-elevated);
+  border-radius: 4px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ide-violet);
+}
+
+/* Clean card styling with hover-only subtle lift and glow */
+.clean-card {
+  background-color: var(--ide-surface);
+  border: 1px solid var(--ide-border);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.clean-card:hover {
+  border-color: rgba(139, 92, 246, 0.38);
+  box-shadow: 0 16px 36px -14px rgba(139, 92, 246, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ShinyText keyframe animation (React Bits) */
+@keyframes rb-shine {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-rb-shine {
+  animation: rb-shine var(--shine-duration, 4s) linear infinite;
+}
