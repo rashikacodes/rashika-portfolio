@@ -1,91 +1,52 @@
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { FiMapPin, FiCalendar, FiLock } from "react-icons/fi";
+import React from "react";
 import { experiences } from "../data/experience";
 import SectionHeading from "../components/SectionHeading";
-import SpotlightCard from "../animations/SpotlightCard";
 import FadeContent from "../animations/FadeContent";
-import useReducedMotion from "../hooks/useReducedMotion";
 
 export const Experience = () => {
-  const timelineRef = useRef(null);
-  const reducedMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 80%", "end 55%"],
-  });
-
-  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
   return (
-    <section id="experience" className="relative z-10 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="experience"
+      className="paper-grain relative z-10 bg-journal-sand py-20 pl-5 pr-9 sm:py-24 sm:pl-[6vw] sm:pr-[8vw]"
+    >
+      <div className="mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Career & Hackathons"
-          title="Experience"
-          description="Practical software engineering across hackathons and full-stack product teams."
+          eyebrow="Experience"
+          title="The places where I learned by doing."
         />
 
-        <div ref={timelineRef} className="relative ml-3 pl-7 sm:ml-5 sm:pl-10 space-y-8">
-          {/* Static subtle background track */}
-          <div
-            aria-hidden="true"
-            className="absolute left-0 top-2 bottom-2 w-[2px] bg-ide-border"
-          />
-
-          {/* Self-drawing animated timeline line */}
-          <motion.div
-            aria-hidden="true"
-            style={{
-              scaleY: reducedMotion ? 1 : lineScaleY,
-              originY: 0,
-            }}
-            className="absolute left-0 top-2 bottom-2 w-[2px] bg-gradient-to-b from-ide-violet via-ide-cyan to-ide-green"
-          />
-
+        <div className="max-w-3xl space-y-5">
           {experiences.map((exp, idx) => (
-            <FadeContent key={exp.id} delay={idx * 0.08} className="relative">
-              {/* Timeline Dot */}
-              <span
-                aria-hidden="true"
-                className="absolute -left-[35px] sm:-left-[47px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-ide-cyan bg-ide-bg"
+            <FadeContent key={exp.id} delay={idx * 0.06}>
+              <details
+                open
+                className={`border-l-[6px] border-journal-caramel bg-journal-paper p-5 sm:p-6 shadow-[2px_6px_14px_rgba(56,39,31,0.14)] transition-transform duration-200 hover:-translate-y-1 ${
+                  idx % 2 === 0 ? "sm:-rotate-[0.5deg]" : "sm:rotate-[0.3deg]"
+                }`}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-ide-violet" />
-              </span>
+                <summary className="cursor-pointer font-serif text-xl font-semibold text-journal-espresso">
+                  {exp.company}
+                </summary>
 
-              <SpotlightCard>
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="text-xl font-bold text-ide-text">
-                      {exp.role}
-                    </h3>
-                    <p className="mt-1 text-base font-medium text-ide-cyan">
-                      {exp.company}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-ide-muted">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-ide-border bg-ide-bg px-3 py-1">
-                      <FiMapPin className="h-3.5 w-3.5 text-ide-violet" />
-                      {exp.location}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-ide-border bg-ide-bg px-3 py-1 text-ide-text">
-                      <FiCalendar className="h-3.5 w-3.5 text-ide-cyan" />
-                      {exp.period}
-                    </span>
-                  </div>
+                <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-journal-mocha">
+                  <span className="font-semibold text-journal-espresso">
+                    {exp.role}
+                  </span>
+                  <span>•</span>
+                  <span>{exp.location}</span>
+                  <span>•</span>
+                  <span>{exp.period}</span>
                 </div>
 
-                <ul className="mt-5 max-w-[65ch] space-y-2.5">
+                <ul className="mt-4 max-w-[65ch] space-y-2">
                   {exp.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-base leading-relaxed text-ide-muted"
+                      className="flex items-start gap-2.5 text-base leading-relaxed text-journal-espresso"
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ide-cyan"
+                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-journal-mocha"
                       />
                       <span>{item}</span>
                     </li>
@@ -93,23 +54,22 @@ export const Experience = () => {
                 </ul>
 
                 {exp.note && (
-                  <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-ide-border bg-ide-bg/80 px-3 py-1 text-xs font-medium text-ide-amber">
-                    <FiLock className="h-3 w-3" />
-                    <span>{exp.note}</span>
+                  <p className="mt-3 font-mono text-xs italic text-journal-mocha">
+                    Note: {exp.note}
                   </p>
                 )}
 
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                   {exp.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-lg border border-ide-border bg-ide-bg px-2.5 py-1 font-mono text-xs text-ide-muted"
+                      className="border border-journal-mocha/60 px-2.5 py-0.5 font-mono text-xs text-journal-espresso"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-              </SpotlightCard>
+              </details>
             </FadeContent>
           ))}
         </div>

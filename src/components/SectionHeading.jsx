@@ -1,24 +1,23 @@
 import React from "react";
-import BlurText from "../animations/BlurText";
 import FadeContent from "../animations/FadeContent";
 
 /**
- * Clean, user-friendly section heading with a small colored eyebrow label.
+ * Editorial Serif section heading inspired by the warm brown journal reference.
  */
-export const SectionHeading = ({ eyebrow, title, description }) => {
+export const SectionHeading = ({ eyebrow, title, subtitle }) => {
   return (
-    <FadeContent className="mb-12 max-w-[65ch]">
+    <FadeContent className="mb-10 max-w-2xl">
       {eyebrow && (
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-ide-cyan">
+        <p className="font-hand text-2xl font-semibold text-journal-mocha">
           {eyebrow}
         </p>
       )}
-      <h2 className="text-3xl font-bold tracking-tight text-ide-text sm:text-4xl">
-        <BlurText text={title} />
+      <h2 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-journal-espresso sm:text-5xl max-w-[18ch]">
+        {title}
       </h2>
-      {description && (
-        <p className="mt-3 text-base leading-relaxed text-ide-muted">
-          {description}
+      {subtitle && (
+        <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-journal-mocha">
+          {subtitle}
         </p>
       )}
     </FadeContent>

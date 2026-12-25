@@ -2,36 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Default: Dark Brown Journal Mode */
 :root {
   color-scheme: dark;
-  --ide-bg: #0a0b0f;
-  --ide-surface: #11131a;
-  --ide-elevated: #171a24;
-  --ide-border: rgba(255, 255, 255, 0.07);
-  --ide-violet: #8b5cf6;
-  --ide-cyan: #22d3ee;
-  --ide-green: #4ade80;
-  --ide-amber: #fbbf24;
-  --ide-text: #f8fafc;
-  --ide-muted: #cbd5e1;
-  --ide-subtle: #94a3b8;
+  --j-bg: #1B120E;
+  --j-sand: #241813;
+  --j-cream: #201510;
+  --j-paper: #2D1F18;
+  --j-espresso: #F4EDE2;
+  --j-mocha: #D5BEA2;
+  --j-caramel: #B58B65;
+  --j-sage: #A3AD92;
+  --j-grain: rgba(244, 237, 226, 0.035);
+  --j-shadow: rgba(0, 0, 0, 0.48);
+  --j-ribbon-bg: #120B08;
+  --j-ribbon-text: #F4EDE2;
+  --j-washi: rgba(74, 51, 38, 0.92);
+}
+
+/* Inverted Light Parchment Mode */
+[data-theme="light"] {
+  color-scheme: light;
+  --j-bg: #E9DECB;
+  --j-sand: #DCC9AC;
+  --j-cream: #F4EDE2;
+  --j-paper: #FFFAF1;
+  --j-espresso: #38271F;
+  --j-mocha: #72513D;
+  --j-caramel: #B58B65;
+  --j-sage: #89917A;
+  --j-grain: rgba(56, 39, 31, 0.045);
+  --j-shadow: rgba(56, 39, 31, 0.22);
+  --j-ribbon-bg: #38271F;
+  --j-ribbon-text: #F4EDE2;
+  --j-washi: rgba(220, 201, 172, 0.92);
 }
 
 html {
-  background-color: var(--ide-bg);
+  background-color: var(--j-bg);
+  transition: background-color 0.35s ease;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--ide-bg);
-  color: var(--ide-text);
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
-  font-size: 16px;
+  background-color: var(--j-bg);
+  color: var(--j-espresso);
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.12;
+  color: var(--j-espresso);
+}
+
+.font-cursive-note {
+  font-family: "Dancing Script", "Caveat", "Segoe Script", "Apple Chancery", cursive;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--j-sage);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -44,50 +86,63 @@ body {
   }
 }
 
-/* Custom Scrollbar */
+/* Subtle paper grain texture (works in both dark and light modes) */
+.paper-grain {
+  background-image: radial-gradient(var(--j-grain) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Double-bordered postcard container */
+.journal-postcard {
+  background-color: var(--j-paper);
+  border: 8px double var(--j-caramel);
+  box-shadow: 3px 8px 20px var(--j-shadow);
+}
+
+/* Polaroid frame */
+.journal-polaroid {
+  background-color: var(--j-paper);
+  border: 1px solid rgba(181, 139, 101, 0.35);
+  padding: 12px 12px 10px;
+  box-shadow: 4px 12px 24px var(--j-shadow);
+}
+
+/* Stacked project deck card shadow */
+.journal-deck-card {
+  background-color: var(--j-paper);
+  border: 1px solid rgba(181, 139, 101, 0.35);
+  box-shadow: 8px 8px 0 var(--j-caramel), 16px 16px 0 rgba(181, 139, 101, 0.45);
+}
+
+/* Striped art header for project deck */
+.journal-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--j-sand) 0 12px,
+    var(--j-paper) 12px 24px
+  );
+}
+
+/* Ribbon marquee bar */
+.journal-ribbon {
+  background-color: var(--j-ribbon-bg);
+  color: var(--j-ribbon-text);
+}
+
+/* Custom warm scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--ide-bg);
+  background: var(--j-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--ide-elevated);
+  background: var(--j-caramel);
   border-radius: 4px;
-  border: 1px solid rgba(139, 92, 246, 0.25);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ide-violet);
-}
-
-/* Clean card styling with hover-only subtle lift and glow */
-.clean-card {
-  background-color: var(--ide-surface);
-  border: 1px solid var(--ide-border);
-  border-radius: 1rem;
-  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.6);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.clean-card:hover {
-  border-color: rgba(139, 92, 246, 0.38);
-  box-shadow: 0 16px 36px -14px rgba(139, 92, 246, 0.2);
-  transform: translateY(-2px);
-}
-
-/* ShinyText keyframe animation (React Bits) */
-@keyframes rb-shine {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-.animate-rb-shine {
-  animation: rb-shine var(--shine-duration, 4s) linear infinite;
+  background: var(--j-mocha);
 }

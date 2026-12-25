@@ -7,47 +7,42 @@ export default {
   theme: {
     extend: {
       colors: {
-        ide: {
-          bg: "var(--ide-bg)",
-          surface: "var(--ide-surface)",
-          elevated: "var(--ide-elevated)",
-          border: "var(--ide-border)",
-          violet: "var(--ide-violet)",
-          cyan: "var(--ide-cyan)",
-          green: "var(--ide-green)",
-          amber: "var(--ide-amber)",
-          text: "var(--ide-text)",
-          muted: "var(--ide-muted)",
-          subtle: "var(--ide-subtle)",
+        journal: {
+          bg: "var(--j-bg)",
+          sand: "var(--j-sand)",
+          cream: "var(--j-cream)",
+          paper: "var(--j-paper)",
+          espresso: "var(--j-espresso)",
+          mocha: "var(--j-mocha)",
+          caramel: "var(--j-caramel)",
+          sage: "var(--j-sage)",
         },
       },
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        serif: ["Playfair Display", "Georgia", "serif"],
+        sans: ["DM Sans", "system-ui", "sans-serif"],
+        hand: ["Caveat", "Dancing Script", "Segoe Script", "cursive"],
+        mono: ["DM Mono", "monospace"],
       },
       animation: {
-        float: "float 6s ease-in-out infinite",
-        "spin-slow": "spin 24s linear infinite",
-        marquee: "marquee 28s linear infinite",
-        "star-movement-bottom": "star-movement-bottom linear infinite alternate",
-        "star-movement-top": "star-movement-top linear infinite alternate",
+        marquee: "marquee 25s linear infinite",
+        swing: "tagSwing 1.3s ease-out both",
+        "postcard-fly": "postcardFly 0.9s ease-in-out",
       },
       keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
         marquee: {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-50%)" },
         },
-        "star-movement-bottom": {
-          "0%": { transform: "translate(0%, 0%)", opacity: "1" },
-          "100%": { transform: "translate(-100%, 0%)", opacity: "0" },
+        tagSwing: {
+          "0%": { transform: "rotate(14deg)", opacity: "0" },
+          "35%": { transform: "rotate(-8deg)", opacity: "1" },
+          "65%": { transform: "rotate(4deg)" },
+          "100%": { transform: "rotate(0deg)" },
         },
-        "star-movement-top": {
-          "0%": { transform: "translate(0%, 0%)", opacity: "1" },
-          "100%": { transform: "translate(100%, 0%)", opacity: "0" },
+        postcardFly: {
+          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+          "50%": { transform: "translateY(-18px) rotate(-2deg)" },
         },
       },
     },

@@ -1,17 +1,9 @@
 import React, { useState } from "react";
-import {
-  FiMail,
-  FiMapPin,
-  FiSend,
-  FiCheckCircle,
-  FiAlertCircle,
-  FiLoader,
-} from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
+import { FiMail, FiMapPin } from "react-icons/fi";
 import { personalInfo } from "../data/personal";
 import SectionHeading from "../components/SectionHeading";
-import SpotlightCard from "../animations/SpotlightCard";
 import FadeContent from "../animations/FadeContent";
 
 const initialForm = { name: "", email: "", message: "" };
@@ -21,6 +13,7 @@ export const Contact = () => {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
   const [feedback, setFeedback] = useState("");
+  const [fly, setFly] = useState(false);
 
   const { email, location, availability, emailjs, formspreeEndpoint } =
     personalInfo.contact;
@@ -59,16 +52,16 @@ export const Contact = () => {
 
     if (!hasEmailJS && !hasFormspree) {
       const subject = encodeURIComponent(
-        `Portfolio Inquiry from ${form.name.trim()}`
+        `Postcard from ${form.name.trim()}`
       );
       const body = encodeURIComponent(
         `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
       );
       window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
       setStatus("success");
-      setFeedback(
-        "Opened your default email app so you can send your message directly."
-      );
+      setFeedback("Opened your email client so you can send your postcard directly.");
+      setFly(true);
+      setTimeout(() => setFly(false), 900);
       return;
     }
 
@@ -89,7 +82,7 @@ export const Contact = () => {
             message: form.message.trim(),
           }),
         });
-        if (!res.ok) throw new Error("Unable to send message right now.");
+        if (!res.ok) throw new Error("Unable to send postcard right now.");
       } else {
         const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
           method: "POST",
@@ -105,17 +98,19 @@ export const Contact = () => {
             },
           }),
         });
-        if (!res.ok) throw new Error("Unable to send message right now.");
+        if (!res.ok) throw new Error("Unable to send postcard right now.");
       }
 
       setStatus("success");
-      setFeedback("Thank you for reaching out! Your message has been sent.");
+      setFeedback("Postcard sent. Thank you!");
       setForm(initialForm);
+      setFly(true);
+      setTimeout(() => setFly(false), 900);
     } catch (err) {
       setStatus("error");
       setFeedback(
         err.message ||
-          `Something went wrong. You can also email me directly at ${email}.`
+          `Not sent. Check your connection or email ${email} directly.`
       );
     }
   };
@@ -127,97 +122,45 @@ export const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="relative z-10 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="contact"
+      className="paper-grain relative z-10 bg-journal-bg py-20 pl-5 pr-9 sm:py-24 sm:pl-[6vw] sm:pr-[8vw]"
+    >
+      <div className="mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Get In Touch"
-          title="Contact"
-          description="Open to software engineering internships, full-stack roles, and AI/ML collaborations."
+          eyebrow="Contact"
+          title="Have something interesting in mind?"
         />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Card */}
-          <FadeContent className="lg:col-span-5">
-            <SpotlightCard className="flex h-full flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-ide-border bg-ide-bg px-3.5 py-1.5 text-xs font-medium text-ide-green">
-                  <span className="h-2 w-2 rounded-full bg-ide-green animate-pulse" />
-                  <span>{availability}</span>
-                </div>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Postcard Form */}
+          <FadeContent className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className={`journal-postcard relative p-6 sm:p-8 ${
+                fly ? "animate-postcard-fly" : ""
+              }`}
+            >
+              {/* Reference Dotted Squirrel Stamp */}
+              <span
+                aria-hidden="true"
+                className="absolute right-4 top-4 border-[3px] border-dotted border-journal-mocha px-2.5 py-1.5 text-2xl rotate-[8deg] select-none"
+              >
+                🐿️
+              </span>
 
-                <h3 className="mt-5 text-2xl font-bold text-ide-text">
-                  Let&apos;s Connect
-                </h3>
-                <p className="mt-2 text-base leading-relaxed text-ide-muted">
-                  Send a message using the form or reach out directly through email or social profiles.
-                </p>
+              <p className="font-hand text-3xl font-semibold text-journal-mocha mb-6">
+                To: {personalInfo.name}
+              </p>
 
-                <div className="mt-6 space-y-3.5">
-                  <a
-                    href={`mailto:${email}`}
-                    className="flex min-h-[44px] items-center gap-3.5 rounded-xl border border-ide-border bg-ide-bg/75 p-4 transition-colors hover:border-ide-cyan/50"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ide-violet/15 text-ide-violet">
-                      <FiMail className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-ide-subtle">
-                        Email
-                      </p>
-                      <p className="truncate text-sm font-semibold text-ide-cyan">
-                        {email}
-                      </p>
-                    </div>
-                  </a>
-
-                  <div className="flex items-center gap-3.5 rounded-xl border border-ide-border bg-ide-bg/75 p-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ide-cyan/15 text-ide-cyan">
-                      <FiMapPin className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-medium text-ide-subtle">
-                        Location
-                      </p>
-                      <p className="text-sm font-semibold text-ide-text">
-                        {location}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 border-t border-ide-border pt-5">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ide-subtle">
-                  Social Links
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  {socials.map(({ label, href, icon: Icon }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-ide-border bg-ide-bg px-4 py-2 text-sm font-medium text-ide-text transition-colors hover:border-ide-violet/50 hover:text-ide-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-ide-cyan"
-                    >
-                      <Icon className="h-4 w-4 text-ide-violet" />
-                      <span>{label}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </SpotlightCard>
-          </FadeContent>
-
-          {/* Right Card: Contact Form */}
-          <FadeContent delay={0.08} className="lg:col-span-7">
-            <SpotlightCard>
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <div className="space-y-4">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block text-sm font-medium text-ide-text"
+                    className="block text-sm font-semibold text-journal-espresso"
                   >
-                    Your Name
+                    Your name
                   </label>
                   <input
                     id="contact-name"
@@ -225,11 +168,10 @@ export const Contact = () => {
                     type="text"
                     value={form.name}
                     onChange={handleChange}
-                    placeholder="Enter your name"
-                    className="min-h-[44px] w-full rounded-xl border border-ide-border bg-ide-bg px-4 py-3 text-base text-ide-text placeholder-ide-subtle transition-colors focus:border-ide-cyan focus:outline-none"
+                    className="min-h-[44px] w-full border-b border-journal-mocha bg-transparent py-2 text-base text-journal-espresso focus:border-journal-espresso focus:outline-none"
                   />
                   {errors.name && (
-                    <p className="mt-1.5 text-sm text-ide-amber">
+                    <p className="mt-1 text-xs font-medium text-journal-mocha">
                       {errors.name}
                     </p>
                   )}
@@ -238,9 +180,9 @@ export const Contact = () => {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block text-sm font-medium text-ide-text"
+                    className="block text-sm font-semibold text-journal-espresso"
                   >
-                    Email Address
+                    Your email
                   </label>
                   <input
                     id="contact-email"
@@ -248,11 +190,10 @@ export const Contact = () => {
                     type="email"
                     value={form.email}
                     onChange={handleChange}
-                    placeholder="you@example.com"
-                    className="min-h-[44px] w-full rounded-xl border border-ide-border bg-ide-bg px-4 py-3 text-base text-ide-text placeholder-ide-subtle transition-colors focus:border-ide-cyan focus:outline-none"
+                    className="min-h-[44px] w-full border-b border-journal-mocha bg-transparent py-2 text-base text-journal-espresso focus:border-journal-espresso focus:outline-none"
                   />
                   {errors.email && (
-                    <p className="mt-1.5 text-sm text-ide-amber">
+                    <p className="mt-1 text-xs font-medium text-journal-mocha">
                       {errors.email}
                     </p>
                   )}
@@ -261,65 +202,84 @@ export const Contact = () => {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="mb-2 block text-sm font-medium text-ide-text"
+                    className="block text-sm font-semibold text-journal-espresso"
                   >
                     Message
                   </label>
                   <textarea
                     id="contact-message"
                     name="message"
-                    rows={5}
+                    rows={4}
                     value={form.message}
                     onChange={handleChange}
-                    placeholder="Tell me about the role, project, or collaboration..."
-                    className="w-full resize-none rounded-xl border border-ide-border bg-ide-bg px-4 py-3 text-base text-ide-text placeholder-ide-subtle transition-colors focus:border-ide-cyan focus:outline-none"
+                    className="w-full resize-none border-b border-journal-mocha bg-transparent py-2 text-base text-journal-espresso focus:border-journal-espresso focus:outline-none"
                   />
                   {errors.message && (
-                    <p className="mt-1.5 text-sm text-ide-amber">
+                    <p className="mt-1 text-xs font-medium text-journal-mocha">
                       {errors.message}
                     </p>
                   )}
                 </div>
+              </div>
 
-                {status === "success" && (
-                  <div
-                    role="status"
-                    className="flex items-center gap-2.5 rounded-xl border border-ide-green/40 bg-ide-green/10 p-3.5 text-sm text-ide-green"
-                  >
-                    <FiCheckCircle className="h-4 w-4 shrink-0" />
-                    <span>{feedback}</span>
-                  </div>
-                )}
-
-                {status === "error" && (
-                  <div
-                    role="alert"
-                    className="flex items-center gap-2.5 rounded-xl border border-ide-amber/40 bg-ide-amber/10 p-3.5 text-sm text-ide-amber"
-                  >
-                    <FiAlertCircle className="h-4 w-4 shrink-0" />
-                    <span>{feedback}</span>
-                  </div>
-                )}
-
+              <div className="mt-6 flex flex-wrap items-center gap-4">
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-ide-violet px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ide-violet/90 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-ide-cyan"
+                  className="inline-flex min-h-[44px] items-center justify-center border border-journal-espresso bg-journal-espresso px-6 py-2.5 text-sm font-semibold text-journal-cream transition-colors hover:bg-journal-mocha hover:border-journal-mocha disabled:opacity-60"
                 >
-                  {status === "loading" ? (
-                    <>
-                      <FiLoader className="h-4 w-4 animate-spin" />
-                      <span>Sending Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <FiSend className="h-4 w-4" />
-                      <span>Send Message</span>
-                    </>
-                  )}
+                  {status === "loading" ? "Sending…" : "Send postcard"}
                 </button>
-              </form>
-            </SpotlightCard>
+
+                {feedback && (
+                  <p role="status" className="text-sm font-medium text-journal-mocha">
+                    {feedback}
+                  </p>
+                )}
+              </div>
+            </form>
+          </FadeContent>
+
+          {/* Direct Details Card */}
+          <FadeContent delay={0.08} className="lg:col-span-5">
+            <div className="bg-journal-paper p-6 sm:p-8 shadow-[2px_6px_14px_rgba(56,39,31,0.14)] border-l-[6px] border-journal-caramel">
+              <p className="font-hand text-2xl font-semibold text-journal-mocha">
+                Direct channels
+              </p>
+              <p className="mt-2 text-base text-journal-espresso">
+                {availability}
+              </p>
+
+              <div className="mt-6 space-y-4">
+                <a
+                  href={`mailto:${email}`}
+                  className="flex min-h-[44px] items-center gap-3 text-base font-semibold text-journal-espresso hover:text-journal-mocha"
+                >
+                  <FiMail className="h-5 w-5 text-journal-mocha shrink-0" />
+                  <span className="break-all">{email}</span>
+                </a>
+
+                <div className="flex items-center gap-3 text-base text-journal-mocha">
+                  <FiMapPin className="h-5 w-5 shrink-0" />
+                  <span>{location}</span>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-3 border-t border-journal-caramel/40 pt-5">
+                {socials.map(({ label, href, icon: Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-2 border border-journal-mocha/70 bg-journal-cream px-4 py-2 text-sm font-semibold text-journal-espresso transition-colors hover:bg-journal-sand"
+                  >
+                    <Icon className="h-4 w-4 text-journal-mocha" />
+                    <span>{label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </FadeContent>
         </div>
       </div>

@@ -1,9 +1,10 @@
-import React, { Suspense, lazy, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
-import ClickSpark from "./animations/ClickSpark";
 import Navbar from "./components/Navbar";
-import ScrollProgressBar from "./components/ScrollProgressBar";
+import RibbonMarquee from "./components/RibbonMarquee";
+import RailProgress from "./components/RailProgress";
+import SquirrelCursor from "./components/SquirrelCursor";
 import Footer from "./components/Footer";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
@@ -13,20 +14,33 @@ import Projects from "./sections/Projects";
 import Skills from "./sections/Skills";
 import CodingProfiles from "./sections/CodingProfiles";
 import Achievements from "./sections/Achievements";
-import ResumeSection from "./sections/ResumeSection";
 import Contact from "./sections/Contact";
 import useReducedMotion from "./hooks/useReducedMotion";
 
-const LetterGlitch = lazy(() => import("./animations/LetterGlitch"));
-
 export function App() {
   const reducedMotion = useReducedMotion();
+
+  // Default to Dark Brown mode unless user previously chose light
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === "undefined") return "dark";
+    return localStorage.getItem("portfolio-theme") || "dark";
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "light") {
+      root.setAttribute("data-theme", "light");
+    } else {
+      root.removeAttribute("data-theme");
+    }
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     if (reducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -47,39 +61,32 @@ export function App() {
     };
   }, [reducedMotion]);
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
   return (
     <MotionConfig reducedMotion="user">
-      <ClickSpark sparkColor="#22d3ee">
-        <div className="relative min-h-screen bg-ide-bg text-ide-text">
-          {/* Top animated scroll progress indicator */}
-          <ScrollProgressBar />
+      <div className="relative min-h-screen bg-journal-bg text-journal-espresso transition-colors duration-300">
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-          {/* Subtle blurred code-matrix backdrop (~12% opacity, desktop only) */}
-          <Suspense fallback={null}>
-            <LetterGlitch opacity={0.12} glitchSpeed={120} />
-          </Suspense>
+        <main>
+          <Hero />
+          <RibbonMarquee />
+          <About />
+          <Education />
+          <Experience />
+          <Projects />
+          <Skills />
+          <CodingProfiles />
+          <Achievements />
+          <Contact />
+        </main>
 
-          {/* Clean Floating Dock Navbar (Desktop) + Mobile Menu */}
-          <Navbar />
-
-          {/* Main Sections */}
-          <main className="relative z-10">
-            <Hero />
-            <About />
-            <Education />
-            <Experience />
-            <Projects />
-            <Skills />
-            <CodingProfiles />
-            <Achievements />
-            <ResumeSection />
-            <Contact />
-          </main>
-
-          {/* Footer */}
-          <Footer />
-        </div>
-      </ClickSpark>
+        <Footer />
+        <RailProgress />
+        <SquirrelCursor />
+      </div>
     </MotionConfig>
   );
 }
