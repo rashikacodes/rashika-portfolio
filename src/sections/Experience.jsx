@@ -7,13 +7,10 @@ export const Experience = () => {
   return (
     <section
       id="experience"
-      className="paper-grain relative z-10 bg-journal-sand py-20 pl-5 pr-9 sm:py-24 sm:pl-[6vw] sm:pr-[8vw]"
+      className="paper-grain relative z-10 bg-journal-sand py-12 pl-5 pr-9 sm:py-16 sm:pl-[6vw] sm:pr-[8vw]"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Experience"
-          title="The places where I learned by doing."
-        />
+        <SectionHeading title="The places where I learned by doing." />
 
         <div className="max-w-3xl space-y-5">
           {experiences.map((exp, idx) => (

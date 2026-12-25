@@ -8,13 +8,10 @@ export const About = () => {
   return (
     <section
       id="about"
-      className="paper-grain relative z-10 bg-journal-sand py-20 pl-5 pr-9 sm:py-24 sm:pl-[6vw] sm:pr-[8vw]"
+      className="paper-grain relative z-10 bg-journal-sand py-12 pl-5 pr-9 sm:py-16 sm:pl-[6vw] sm:pr-[8vw]"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="About Me"
-          title="A little more about the person behind the code."
-        />
+        <SectionHeading title="A little more about the person behind the code." />
 
         <FadeContent className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7 space-y-4">

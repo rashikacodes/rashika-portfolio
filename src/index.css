@@ -18,6 +18,11 @@
   --j-ribbon-bg: #120B08;
   --j-ribbon-text: #F4EDE2;
   --j-washi: rgba(74, 51, 38, 0.92);
+  --j-folder-back: #3E2A20;
+  --j-folder-front: #593D2E;
+  --j-folder-tab: #4A3327;
+  --j-folder-paper: #F4EDE2;
+  --j-folder-paper-text: #2D1F18;
 }
 
 /* Inverted Light Parchment Mode */
@@ -36,6 +41,11 @@
   --j-ribbon-bg: #38271F;
   --j-ribbon-text: #F4EDE2;
   --j-washi: rgba(220, 201, 172, 0.92);
+  --j-folder-back: #9B714E;
+  --j-folder-front: #B58B65;
+  --j-folder-tab: #A47B58;
+  --j-folder-paper: #FFFAF1;
+  --j-folder-paper-text: #38271F;
 }
 
 html {

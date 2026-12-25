@@ -94,13 +94,10 @@ export const CodingProfiles = () => {
   return (
     <section
       id="coding"
-      className="paper-grain relative z-10 bg-journal-bg py-20 pl-5 pr-9 sm:py-24 sm:pl-[6vw] sm:pr-[8vw]"
+      className="paper-grain relative z-10 bg-journal-bg py-12 pl-5 pr-9 sm:py-16 sm:pl-[6vw] sm:pr-[8vw]"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Coding Profiles"
-          title="A little progress every day."
-        />
+        <SectionHeading title="A little progress every day." />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* GitHub Postcard */}

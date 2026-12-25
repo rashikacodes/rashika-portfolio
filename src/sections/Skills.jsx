@@ -33,7 +33,7 @@ import {
 import { FiCpu, FiLayers, FiServer, FiTool } from "react-icons/fi";
 import { skillCategories } from "../data/skills";
 import SectionHeading from "../components/SectionHeading";
-import FadeContent from "../animations/FadeContent";
+import FolderFloat from "../components/FolderFloat";
 
 const skillIconMap = {
   Java: FaJava,
@@ -74,82 +74,88 @@ const skillIconMap = {
   "Problem Solving": FaDatabase,
 };
 
+const scatterLayout = [
+  { rotate: -4, offsetClass: "sm:translate-y-1", delay: 0 },
+  { rotate: 3, offsetClass: "sm:translate-y-4", delay: 0.6 },
+  { rotate: -3, offsetClass: "sm:-translate-y-1", delay: 1.2 },
+  { rotate: 4, offsetClass: "sm:translate-y-2", delay: 0.4 },
+  { rotate: -3, offsetClass: "sm:-translate-y-1", delay: 1.0 },
+  { rotate: 3, offsetClass: "sm:translate-y-3", delay: 1.6 },
+];
+
+// Keep popped-out skill clusters inside viewport & clear of the right railway track
+const getClusterAlignClass = (idx) => {
+  const smAlign =
+    idx % 2 === 0
+      ? "sm:left-0 sm:right-auto sm:translate-x-0"
+      : "sm:left-auto sm:right-0 sm:translate-x-0";
+  const lgCol = idx % 3;
+  const lgAlign =
+    lgCol === 0
+      ? "lg:left-0 lg:right-auto lg:translate-x-0"
+      : lgCol === 1
+      ? "lg:left-1/2 lg:right-auto lg:-translate-x-1/2"
+      : "lg:left-auto lg:right-0 lg:translate-x-0";
+
+  return `left-1/2 -translate-x-1/2 ${smAlign} ${lgAlign}`;
+};
+
 export const Skills = () => {
-  const [activeId, setActiveId] = useState(skillCategories[0].id);
-  const currentCategory =
-    skillCategories.find((c) => c.id === activeId) || skillCategories[0];
+  const [activeFolderId, setActiveFolderId] = useState(null);
 
   return (
     <section
       id="skills"
-      className="paper-grain relative z-10 bg-journal-sand py-20 pl-5 pr-9 sm:py-24 sm:pl-[6vw] sm:pr-[8vw]"
+      className="paper-grain relative z-10 bg-journal-sand py-10 pl-5 pr-12 sm:py-14 sm:pl-[6vw] sm:pr-[9vw]"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Skills"
-          title="My tools of the trade."
-        />
+        <SectionHeading title="My tools of the trade." />
 
-        <FadeContent>
-          {/* Category Filter Buttons */}
-          <div
-            role="tablist"
-            aria-label="Skill categories"
-            className="flex flex-wrap gap-2.5"
-          >
-            {skillCategories.map((cat) => {
-              const isSelected = cat.id === activeId;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveId(cat.id)}
-                  className={`min-h-[44px] border px-4 py-2 text-sm font-semibold transition-colors ${
-                    isSelected
-                      ? "border-journal-mocha bg-journal-mocha text-journal-cream"
-                      : "border-journal-espresso bg-transparent text-journal-espresso hover:bg-journal-cream"
+        <div className="grid grid-cols-1 items-center gap-x-6 gap-y-10 pt-6 pb-2 sm:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((category, idx) => {
+            const itemsWithIcons = category.skills.map((skill) => ({
+              name: skill,
+              icon: skillIconMap[skill] || FaCode,
+            }));
+            const placement = scatterLayout[idx % scatterLayout.length];
+            const isThisOpen = activeFolderId === category.id;
+
+            return (
+              <div
+                key={category.id}
+                className={`relative flex justify-center ${placement.offsetClass} ${
+                  isThisOpen ? "z-50" : "z-10"
+                }`}
+              >
+                <FolderFloat
+                  items={itemsWithIcons}
+                  label={category.title}
+                  sublabel={`${category.skills.length} ${
+                    category.skills.length === 1 ? "skill" : "skills"
                   }`}
-                >
-                  {cat.title}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Hanging Swinging Tags Clothesline */}
-          <div
-            key={currentCategory.id}
-            className="mt-6 flex min-h-[220px] flex-wrap items-start gap-5 border-t-[3px] border-journal-mocha pt-0"
-          >
-            {currentCategory.skills.map((skill, i) => {
-              const Icon = skillIconMap[skill] || FaCode;
-              const lineHeight = 28 + (i % 3) * 26;
-              const tilt = i % 2 === 0 ? "-3deg" : "3deg";
-
-              return (
-                <div
-                  key={skill}
-                  className="animate-swing origin-top text-center"
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{ height: `${lineHeight}px` }}
-                    className="mx-auto block w-[1px] bg-journal-mocha"
-                  />
-                  <span
-                    style={{ transform: `rotate(${tilt})` }}
-                    className="inline-flex items-center gap-2 bg-journal-paper px-4 py-2.5 text-sm font-semibold text-journal-espresso shadow-[2px_4px_10px_rgba(56,39,31,0.2)] transition-transform duration-200 hover:scale-105"
-                  >
-                    <Icon className="h-4 w-4 text-journal-mocha shrink-0" />
-                    <span>{skill}</span>
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </FadeContent>
+                  clusterAlignClass={getClusterAlignClass(idx)}
+                  isAnyOpen={activeFolderId !== null}
+                  isOpenExternal={isThisOpen}
+                  onOpenChange={(open) =>
+                    setActiveFolderId(open ? category.id : null)
+                  }
+                  physics
+                  drift={0.6}
+                  width={236}
+                  height={152}
+                  radius={14}
+                  flapAngle={40}
+                  restAngle={12}
+                  openDuration={460}
+                  stagger={35}
+                  bounce={0.32}
+                  baseRotate={placement.rotate}
+                  floatDelay={placement.delay}
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

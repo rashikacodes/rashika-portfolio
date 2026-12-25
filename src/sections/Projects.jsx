@@ -38,24 +38,22 @@ export const Projects = () => {
   return (
     <section
       id="projects"
-      className="paper-grain relative z-10 bg-journal-bg py-20 pl-5 pr-9 sm:py-24 sm:pl-[6vw] sm:pr-[8vw]"
+      className="paper-grain relative z-10 bg-journal-bg py-12 pl-5 pr-9 sm:py-16 sm:pl-[6vw] sm:pr-[8vw]"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Projects"
-          title="Little ideas. Real things. Big ambitions."
-        />
+        <SectionHeading title="Little ideas. Real things. Big ambitions." />
 
         <FadeContent>
-          {/* Interactive Reference Card Deck */}
+          {/* Interactive 3D Reference Card Deck */}
           <div
             aria-live="polite"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
+            style={{ perspective: 1100 }}
             className="max-w-3xl touch-pan-y"
           >
             <article
-              className={`journal-deck-card p-6 sm:p-8 transition-all duration-200 ${
+              className={`journal-deck-card p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:[transform:rotateX(2deg)_rotateY(-2deg)] ${
                 animatingOut ? "-translate-x-10 -rotate-2 opacity-0" : "opacity-100"
               }`}
             >

@@ -7,13 +7,10 @@ export const Achievements = () => {
   return (
     <section
       id="achievements"
-      className="paper-grain relative z-10 bg-journal-sand py-20 pl-5 pr-9 sm:py-24 sm:pl-[6vw] sm:pr-[8vw]"
+      className="paper-grain relative z-10 bg-journal-sand py-12 pl-5 pr-9 sm:py-16 sm:pl-[6vw] sm:pr-[8vw]"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Achievements"
-          title="Little wins worth remembering."
-        />
+        <SectionHeading title="Little wins worth remembering." />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {achievements.map((item, idx) => (

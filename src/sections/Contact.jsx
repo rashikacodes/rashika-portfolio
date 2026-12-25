@@ -124,13 +124,10 @@ export const Contact = () => {
   return (
     <section
       id="contact"
-      className="paper-grain relative z-10 bg-journal-bg py-20 pl-5 pr-9 sm:py-24 sm:pl-[6vw] sm:pr-[8vw]"
+      className="paper-grain relative z-10 bg-journal-bg py-12 pl-5 pr-9 sm:py-16 sm:pl-[6vw] sm:pr-[8vw]"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Contact"
-          title="Have something interesting in mind?"
-        />
+        <SectionHeading title="Have something interesting in mind?" />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Postcard Form */}

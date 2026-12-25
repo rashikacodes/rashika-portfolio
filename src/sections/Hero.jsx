@@ -102,7 +102,7 @@ export const Hero = () => {
   return (
     <section
       id="home"
-      className="paper-grain relative flex min-h-[92vh] items-center bg-journal-bg pt-28 pb-16 pl-5 pr-10 sm:pt-32 sm:pb-20 sm:pl-[6vw] sm:pr-[8vw]"
+      className="paper-grain relative flex items-center bg-journal-bg pt-24 pb-12 pl-5 pr-10 sm:pt-28 sm:pb-16 sm:pl-[6vw] sm:pr-[8vw]"
     >
       <div className="mx-auto w-full max-w-6xl">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -199,16 +199,26 @@ export const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Framed Polaroid Portrait & 4 Handmade Labels */}
+          {/* Right Column: 3D Framed Polaroid Portrait & 4 Handmade Labels */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
             className="flex flex-col items-center lg:col-span-5 lg:items-end"
+            style={{ perspective: 1000 }}
           >
             <div className="w-full max-w-[330px]">
-              {/* Polaroid Frame */}
-              <figure className="journal-polaroid rotate-[2deg] transition-transform duration-300 hover:rotate-0">
+              {/* 3D Polaroid Frame */}
+              <motion.figure
+                whileHover={
+                  reducedMotion
+                    ? undefined
+                    : { rotateX: 4, rotateY: -6, rotateZ: 0, y: -4, scale: 1.02 }
+                }
+                transition={{ type: "spring", stiffness: 240, damping: 18 }}
+                style={{ transformStyle: "preserve-3d" }}
+                className="journal-polaroid rotate-[2deg]"
+              >
                 <div className="aspect-[4/5] w-full overflow-hidden bg-journal-sand">
                   <img
                     src={heroContent.photo.src}
@@ -226,7 +236,7 @@ export const Hero = () => {
                     {heroContent.photo.captionMeta}
                   </span>
                 </figcaption>
-              </figure>
+              </motion.figure>
 
               {/* 4 Handmade Interactive Labels below the photo */}
               <div
